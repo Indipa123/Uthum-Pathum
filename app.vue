@@ -1,8 +1,10 @@
 <script setup>
-import { Check, Heart, Mail, MapPin, Search, ShoppingBag, Sparkles } from 'lucide-vue-next'
+import { Check, Heart, Mail, MapPin, Search, ShoppingBag, Sparkles, UserRound } from 'lucide-vue-next'
 import { provideShop } from '~/composables/useShop'
+import { provideShopAuth } from '~/composables/useShopAuth'
 
 const { bag, notice } = provideShop()
+const { email: signedInEmail } = provideShopAuth()
 const route = useRoute()
 const section = computed(() => '/' + route.path.split('/')[1])
 </script>
@@ -27,6 +29,13 @@ const section = computed(() => '/' + route.path.split('/')[1])
           <NuxtLink to="/studio" class="nav-studio"><Sparkles :size="14" aria-hidden="true" /> Card Studio</NuxtLink>
         </nav>
         <div class="header-actions">
+          <div class="header-account">
+            <NuxtLink v-if="signedInEmail" class="header-account-link" to="/account"><UserRound :size="17" aria-hidden="true" /> My account</NuxtLink>
+            <template v-else>
+              <NuxtLink class="header-account-link" to="/login">Log in</NuxtLink>
+              <NuxtLink class="header-signup" to="/signup">Sign up</NuxtLink>
+            </template>
+          </div>
           <NuxtLink to="/search" class="icon-button" aria-label="Search the shop"><Search :size="21" aria-hidden="true" /></NuxtLink>
           <NuxtLink to="/bag" class="icon-button bag-button" :aria-label="'Shopping bag, ' + bag.quantity.value + ' items'">
             <ShoppingBag :size="21" aria-hidden="true" /><span class="bag-count" aria-hidden="true">{{ bag.quantity.value }}</span>
