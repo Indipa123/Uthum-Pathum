@@ -2,15 +2,27 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import { cards, gifts } from './data/catalog.js'
 
+const publishableKey = process.env.NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+if (publishableKey && !publishableKey.startsWith('sb_publishable_')) {
+  throw new Error('NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY requires a Supabase publishable key.')
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
+  runtimeConfig: {
+    public: {
+      supabaseUrl: '',
+      supabasePublishableKey: '',
+    },
+  },
   nitro: {
     prerender: {
       routes: [
         '/', '/occasions', '/cards', '/gifts', '/studio', '/search', '/bag', '/checkout', '/order',
+        '/login', '/signup', '/account', '/auth/callback',
         ...cards.map(card => `/cards/${card.id}`),
         ...gifts.map(gift => `/gifts/${gift.id}`),
       ],
