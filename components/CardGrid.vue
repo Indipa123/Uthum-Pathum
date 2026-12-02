@@ -2,19 +2,24 @@
 import { Sparkles } from 'lucide-vue-next'
 import { cardPrice, occasionById, priceLabel } from '~/data/catalog'
 
-defineProps({ cards: { type: Array, required: true } })
+defineProps({ cards: { type: Array, required: true }, featured: Boolean })
 </script>
 
 <template>
-  <div class="product-grid">
+  <div class="product-grid" :class="{ 'product-grid-featured': featured }">
     <article v-for="card in cards" :key="card.id" class="product-card">
-      <NuxtLink class="product-visual" :to="'/cards/' + card.id" :aria-label="'View ' + card.name" :style="{ '--product-tone': occasionById[card.occasion].tint }">
+      <NuxtLink class="product-visual" :to="'/cards/' + card.id" :aria-label="'View ' + card.name"
+        :style="{ '--product-tone': occasionById[card.occasion].tint, '--product-accent': occasionById[card.occasion].ink }">
         <CardCover :card="card" />
-        <span v-if="card.tag" class="product-tag">{{ card.tag }}</span>
       </NuxtLink>
       <div class="product-meta">
-        <p>{{ occasionById[card.occasion].label }}</p>
-        <h3><NuxtLink :to="'/cards/' + card.id">{{ card.name }}</NuxtLink></h3>
+        <div class="product-labels">
+          <span>{{ occasionById[card.occasion].label }}</span>
+          <span v-if="card.tag === 'Bestseller' || card.tag === 'New'" class="product-tag">{{ card.tag }}</span>
+        </div>
+        <component :is="featured ? 'h3' : 'h2'" class="product-name">
+          <NuxtLink :to="'/cards/' + card.id">{{ card.name }}</NuxtLink>
+        </component>
         <div class="product-bottom">
           <strong>From {{ priceLabel(cardPrice(card, 'digital')) }}</strong>
           <NuxtLink class="text-button" :to="{ path: '/studio', query: { card: card.id } }" :aria-label="'Customize ' + card.name">

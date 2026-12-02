@@ -1,8 +1,9 @@
 <script setup>
 import { Share2, Sparkles, Truck } from 'lucide-vue-next'
-import { cardById, cards } from '~/data/catalog'
+import { cardById } from '~/data/catalog'
 
 const lazyHeroScene = defineAsyncComponent(() => import('~/components/HeroScene.vue'))
+const featuredCards = [cardById['love-always'], cardById['birthday-wish'], cardById['wild-about-you']]
 const route = useRoute()
 const router = useRouter()
 
@@ -36,6 +37,16 @@ onMounted(() => {
       </div>
     </section>
 
+    <section class="home-cards" aria-labelledby="cards-title">
+      <div class="home-width home-section">
+        <div class="section-title home-heading">
+          <h2 id="cards-title">Cards worth <em>keeping.</em></h2>
+          <NuxtLink to="/cards" class="button button-outline">View all cards</NuxtLink>
+        </div>
+        <CardGrid :cards="featuredCards" featured />
+      </div>
+    </section>
+
     <div class="benefit-band">
       <div class="home-width benefit-inner">
         <span><Sparkles :size="20" aria-hidden="true" /> Make any card your own</span>
@@ -50,16 +61,6 @@ onMounted(() => {
         <NuxtLink class="button button-outline" to="/occasions">All occasions</NuxtLink>
       </div>
       <OccasionTiles />
-    </section>
-
-    <section class="home-cards" aria-labelledby="cards-title">
-      <div class="home-width home-section">
-        <div class="section-title home-heading">
-          <h2 id="cards-title">Cards worth <em>keeping.</em></h2>
-          <NuxtLink to="/cards" class="button button-outline">View all cards</NuxtLink>
-        </div>
-        <CardGrid :cards="cards.slice(0, 4)" />
-      </div>
     </section>
 
     <section class="home-gifts" aria-labelledby="gifts-title">

@@ -23,14 +23,14 @@ function orderCard(buyNow) {
 </script>
 
 <template>
-  <section class="page-width section-block">
+  <section class="page-width card-detail-page" aria-labelledby="card-title">
     <NuxtLink to="/cards" class="text-button back-link"><ArrowLeft :size="16" aria-hidden="true" /> All greeting cards</NuxtLink>
-    <div class="detail-layout product-detail">
+    <div class="detail-layout product-detail card-detail">
       <div class="detail-art" :style="{ backgroundColor: occasion.tint }"><CardCover :card="card" /></div>
-      <div class="detail-fields space-y-5">
+      <div class="detail-fields">
         <header class="detail-heading">
           <p class="eyebrow">{{ occasion.label }}</p>
-          <h1>{{ card.name }}</h1>
+          <h1 id="card-title">{{ card.name }}</h1>
           <p class="section-intro">{{ card.caption }}</p>
         </header>
         <fieldset class="field-group">
@@ -41,12 +41,12 @@ function orderCard(buyNow) {
             <strong>{{ priceLabel(cardPrice(card, item.id)) }}</strong>
           </label>
         </fieldset>
-        <NuxtLink class="button button-primary w-full" :to="{ path: '/studio', query: { card: card.id } }">
-          <Sparkles :size="17" aria-hidden="true" /> Customize this card
-        </NuxtLink>
-        <div class="flex flex-wrap gap-2">
-          <button class="button button-outline grow" type="button" @click="orderCard(false)">Add to bag</button>
-          <button class="button button-outline grow" type="button" @click="orderCard(true)">Buy now</button>
+        <div class="card-detail-actions">
+          <NuxtLink class="button button-primary" :to="{ path: '/studio', query: { card: card.id } }">
+            <Sparkles :size="17" aria-hidden="true" /> Customize this card
+          </NuxtLink>
+          <button class="button button-outline" type="button" @click="orderCard(false)">Add to bag</button>
+          <button class="button button-outline" type="button" @click="orderCard(true)">Buy now</button>
         </div>
       </div>
     </div>
