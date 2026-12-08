@@ -8,6 +8,7 @@ if (publishableKey && !publishableKey.startsWith('sb_publishable_')) {
 }
 
 export default defineNuxtConfig({
+  extends: ['./ai-assistant'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],

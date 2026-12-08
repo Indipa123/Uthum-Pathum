@@ -67,6 +67,7 @@ const section = computed(() => '/' + route.path.split('/')[1])
       <div class="page-width footer-bottom">© {{ new Date().getFullYear() }} Uthum Pathum</div>
     </footer>
 
+    <AiConcierge />
     <Transition><div v-if="notice" class="toast" role="status"><Check :size="18" aria-hidden="true" /> {{ notice }}</div></Transition>
   </div>
 </template>

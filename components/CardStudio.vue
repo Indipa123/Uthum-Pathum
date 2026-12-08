@@ -95,6 +95,16 @@ function moveDrag(event) {
   design.photoY = clamp(drag.photoY - (event.clientY - drag.y) * 130 / bounds.height, 0, 100)
 }
 
+function useAiText({ target, text }) {
+  if (target === 'caption') {
+    design.caption = text.slice(0, 75)
+    side.value = 'front'
+  } else {
+    design.message = text.slice(0, 380)
+    side.value = 'inside'
+  }
+}
+
 function addToOrder(buyNow) {
   emit('add', {
     id: crypto.randomUUID(),
@@ -143,6 +153,7 @@ function addToOrder(buyNow) {
           <label for="card-message">Inside message</label>
           <textarea id="card-message" v-model="design.message" class="form-field" rows="3" maxlength="380" placeholder="Write a little something for them…" @focus="side = 'inside'" />
         </div>
+        <AiCardMessageWriter :occasion="card.occasion" @apply="useAiText" />
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="field-group">
             <label for="card-font">Font</label>
