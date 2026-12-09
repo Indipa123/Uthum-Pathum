@@ -1,6 +1,8 @@
 // Uthum Pathum AI Gift Assistant — Nuxt layer.
 // The storefront enables it with `extends: ['./ai-assistant']` in its nuxt.config.ts.
 // Everything secret (API key, prompts, policies) stays in this layer's server/ directory.
+import { defineNuxtConfig } from 'nuxt/config'
+
 export default defineNuxtConfig({
   runtimeConfig: {
     // Which AI provider to use: 'groq' or 'openai'. Set with NUXT_AI_PROVIDER.

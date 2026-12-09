@@ -103,7 +103,7 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
         <div ref="log" class="ai-log" aria-live="polite">
           <div class="ai-msg ai-msg-assistant">
             <p>Hello! 👋 Welcome to Uthum Pathum.</p>
-            <p>I'm Giftly AI. Let me help you find the perfect gifts& Cards for someone special! 🎁</p>
+            <p>I'm Giftly AI. Let me help you find the perfect gifts & Cards for someone special! 🎁</p>
             <p> I can answer questions about cards,gifts,delivery & showroom pickup, . What would you like to know?</p>
           </div>
           <div v-if="!messages.length" class="ai-starters">
