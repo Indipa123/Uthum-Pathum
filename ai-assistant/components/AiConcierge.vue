@@ -8,7 +8,6 @@ const starters = [
   'How much is delivery?',
   'Can I pick up from the showroom?',
   'Printed or digital card — what\'s the difference?',
-  'Do you take corporate orders?',
 ]
 
 const support = useRuntimeConfig().public
@@ -103,8 +102,10 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
         <div ref="log" class="ai-log" aria-live="polite">
           <div class="ai-msg ai-msg-assistant">
             <p>Hello! 👋 Welcome to Uthum Pathum.</p>
-            <p>I'm Giftly AI. Let me help you find the perfect gifts & Cards for someone special! 🎁</p>
-            <p> I can answer questions about cards,gifts,delivery & showroom pickup, . What would you like to know?</p>
+            <p>I'm <strong class="ai-brand">Giftly AI</strong>. Let me help you find the perfect gifts & cards for someone special! 🎁</p>
+          </div>
+          <div class="ai-msg ai-msg-assistant">
+            <p>I can answer questions about cards, gifts, delivery and showroom pickup. What would you like to know?</p>
           </div>
           <div v-if="!messages.length" class="ai-starters">
             <button v-for="starter in starters" :key="starter" type="button" @click="send(starter)">{{ starter }}</button>
@@ -183,9 +184,9 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
 </template>
 
 <style scoped>
-.ai-concierge { position: fixed; z-index: 30; bottom: 18px; left: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.ai-launcher { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 54px; height: 54px; padding: 0 18px; border-radius: 100px; color: white; background: var(--wine); box-shadow: 0 10px 26px #4e1f3440; font-size: .9rem; font-weight: 700; transition: background .18s, transform .18s; }
-.ai-launcher:hover { background: var(--deep); transform: translateY(-2px); }
+.ai-concierge { position: fixed; z-index: 30; bottom: 18px; right: 18px; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.ai-launcher { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 54px; height: 54px; padding: 0 18px; border: 3px solid var(--wine); border-radius: 100px; color: var(--deep); background: #fff4eb; box-shadow: 0 0 0 2px #fff4eb, 0 10px 26px #4e1f3455; font-size: .9rem; font-weight: 750; transition: background .18s, transform .18s; }
+.ai-launcher:hover { background: white; transform: translateY(-2px); }
 .ai-panel { display: flex; flex-direction: column; width: min(380px, calc(100vw - 36px)); height: min(580px, calc(100dvh - 110px)); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 22px 50px #4e1f3433; }
 .ai-panel-head { display: flex; align-items: center; gap: 10px; padding: 12px 10px 12px 14px; border-bottom: 1px solid var(--line); background: #fff5ee; }
 .ai-panel-head > div { flex: 1; min-width: 0; }
@@ -196,6 +197,7 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
 .ai-msg { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: .9rem; line-height: 1.45; }
 .ai-msg p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .ai-msg a { color: var(--wine); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ai-brand { color: var(--wine); font-weight: 750; }
 .ai-msg-assistant { align-self: flex-start; background: var(--blush); border-bottom-left-radius: 4px; }
 .ai-msg-user { align-self: flex-end; color: white; background: var(--wine); border-bottom-right-radius: 4px; }
 .ai-starters { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -216,8 +218,13 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
 .ai-send { display: grid; place-items: center; flex: 0 0 auto; width: 41px; height: 41px; border-radius: 100%; color: white; background: var(--wine); }
 .ai-panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 10px; color: var(--muted); font-size: .74rem; }
 .ai-panel-foot .text-button { font-size: .78rem; }
-.ai-pop-enter-active, .ai-pop-leave-active { transition: opacity .18s, transform .18s; transform-origin: bottom left; }
+.ai-pop-enter-active, .ai-pop-leave-active { transition: opacity .18s, transform .18s; transform-origin: bottom right; }
 .ai-pop-enter-from, .ai-pop-leave-to { opacity: 0; transform: translateY(8px) scale(.98); }
 @media (prefers-reduced-motion: reduce) { .ai-typing span { animation: none; opacity: .7; } .ai-pop-enter-active, .ai-pop-leave-active { transition: none; } }
-@media (max-width: 520px) { .ai-concierge { left: 12px; bottom: 12px; } .ai-launcher span { display: none; } .ai-launcher { padding: 0; } }
+@media (max-width: 520px) { .ai-concierge { right: 12px; bottom: 12px; } .ai-launcher span { display: none; } .ai-launcher { padding: 0; } }
+</style>
+
+<style>
+/* The concierge now sits bottom-right, where the store's "added to bag" toast appears: lift the toast above it. */
+.toast { bottom: 86px; }
 </style>
