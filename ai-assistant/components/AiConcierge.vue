@@ -93,7 +93,7 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
         <header class="ai-panel-head">
           <span class="ai-avatar" aria-hidden="true"><Sparkles :size="17" /></span>
           <div>
-            <h2>Gift concierge</h2>
+            <h2>Giftly AI</h2>
             <p>Delivery, pickup, cards and gifts</p>
           </div>
           <button v-if="messages.length" class="icon-button" type="button" aria-label="Start a new conversation" title="New conversation" @click="reset"><RotateCcw :size="17" /></button>
@@ -102,7 +102,9 @@ const staffChannels = computed(() => ({ whatsapp: support.aiSupportWhatsapp, pho
 
         <div ref="log" class="ai-log" aria-live="polite">
           <div class="ai-msg ai-msg-assistant">
-            <p>Hello! I can answer questions about delivery, showroom pickup, card formats and gifts. What would you like to know?</p>
+            <p>Hello! 👋 Welcome to Uthum Pathum.</p>
+            <p>I'm Giftly AI. Let me help you find the perfect gifts& Cards for someone special! 🎁</p>
+            <p> I can answer questions about cards,gifts,delivery & showroom pickup, . What would you like to know?</p>
           </div>
           <div v-if="!messages.length" class="ai-starters">
             <button v-for="starter in starters" :key="starter" type="button" @click="send(starter)">{{ starter }}</button>
